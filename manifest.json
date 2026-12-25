@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AntiPhish-ML (прототип НИР)",
+  "version": "0.2.0",
+  "description": "Локальное обнаружение фишинга: анализ URL и текста страницы (логистическая регрессия, наивный Байес, стекинг). Все вычисления выполняются в браузере.",
+
+  "permissions": ["storage", "webNavigation", "alarms", "activeTab"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AntiPhish-ML"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Переход приостановлен — AntiPhish-ML</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif; background: #fdecea; color: #611a15;
+    display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;
+  }
+  .card {
+    max-width: 480px; background: #fff; padding: 32px; border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15); text-align: center;
+  }
+  .card h2 { margin-top: 0; }
+  #original { word-break: break-all; font-size: 12px; color: #888; margin: 12px 0; }
+  button { margin: 4px; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  #back { background: #eee; }
+  #proceed { background: #d93025; color: #fff; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>⚠ Переход приостановлен</h2>
+  <p>Эта страница распознана как вероятно фишинговая. Оценка модели: <b id="score"></b></p>
+  <p>Основание: <span id="reason"></span></p>
+  <p id="original"></p>
+  <button id="back">Назад в безопасное место</button>
+  <button id="proceed">Всё равно перейти (не рекомендуется)</button>
+</div>
+<script src="blocked.js"></script>
+</body>
+</html>
